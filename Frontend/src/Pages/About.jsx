@@ -1,13 +1,38 @@
+import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import { REGIONS } from '../data/Data';
 
-const About = ({ lang = 'en' }) => {
+const About = ({ lang = 'en', standalone = false }) => {
   const isHi = lang === 'hi';
 
   return (
     <section
       id="about"
-      className="bg-[#f2f5ee] pt-12 pb-16 sm:pt-16 sm:pb-20 scroll-mt-20 border-t border-[#e2e7dc]"
+      className={`bg-[#f2f5ee] ${
+        standalone ? 'pb-20' : 'pt-12 pb-16 sm:pt-16 sm:pb-20 border-t border-[#e2e7dc]'
+      } scroll-mt-20`}
     >
+      {standalone && (
+        <div className="bg-white border-b border-[#e3e8dc] mb-12">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-8 pb-8">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-xs sm:text-sm text-[#58635c] mb-4"
+            >
+              <Link to="/" className="hover:text-[#0f3321] font-medium">
+                {isHi ? 'होम' : 'Home'}
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-[#9aa59d]" />
+              <span className="font-bold text-[#141c17]">
+                {isHi ? 'हमारे बारे में' : 'About'}
+              </span>
+            </nav>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141c17] tracking-tight">
+              {isHi ? 'हमारे बारे में' : 'About Har Gaon, Har Safar'}
+            </h1>
+          </div>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Two-column Intro + Active Rural Network */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14 sm:mb-16">
@@ -61,12 +86,12 @@ const About = ({ lang = 'en' }) => {
             </p>
           </div>
 
-          <a
-            href="#contact-form"
+          <Link
+            to="/register"
             className="bg-[#0f3321] hover:bg-[#174a30] text-white font-bold text-sm sm:text-[15px] px-7 py-3.5 rounded-full shadow-md transition-all hover:-translate-y-0.5 shrink-0"
           >
             {isHi ? 'साथी बनें' : 'Register as partner'}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

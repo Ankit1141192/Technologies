@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, ChevronRight } from 'lucide-react';
 import { FAQS } from '../data/Data';
 
-const Support = ({ lang }) => {
+const Support = ({ lang = 'en', standalone = false, focusContact = false }) => {
   const isHi = lang === 'hi';
   const [openFaq, setOpenFaq] = useState(0);
   const [ticket, setTicket] = useState({
@@ -11,6 +12,13 @@ const Support = ({ lang }) => {
     message: '',
   });
   const [submittedRef, setSubmittedRef] = useState(null);
+
+  useEffect(() => {
+    if (focusContact) {
+      document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('contact-name')?.focus({ preventScroll: true }), 300);
+    }
+  }, [focusContact]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -22,8 +30,46 @@ const Support = ({ lang }) => {
   return (
     <section
       id="support"
-      className="bg-[#f2f5ee] pt-8 pb-20 sm:pt-12 sm:pb-24 scroll-mt-20"
+      className={`bg-[#f2f5ee] ${standalone ? 'pb-20' : 'pt-8 pb-20 sm:pt-12 sm:pb-24'} scroll-mt-20`}
     >
+      {standalone && (
+        <div className="bg-white border-b border-[#e3e8dc] mb-12">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-8 pb-8">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-xs sm:text-sm text-[#58635c] mb-4"
+            >
+              <Link to="/" className="hover:text-[#0f3321] font-medium">
+                {isHi ? 'होम' : 'Home'}
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-[#9aa59d]" />
+              <span className="font-bold text-[#141c17]">
+                {focusContact
+                  ? isHi
+                    ? 'संपर्क करें'
+                    : 'Contact us'
+                  : isHi
+                  ? 'सहायता'
+                  : 'Support'}
+              </span>
+            </nav>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141c17] tracking-tight">
+              {focusContact
+                ? isHi
+                  ? 'हमसे संपर्क करें'
+                  : 'Contact us'
+                : isHi
+                ? 'सहायता केंद्र'
+                : 'Help & Support Center'}
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-[#4a554f] max-w-2xl">
+              {isHi
+                ? 'किसी भी बुकिंग, किराए या यात्रा से जुड़े सवाल के लिए 24×7 सहायता उपलब्ध है।'
+                : '24×7 assistance for bookings, fare queries, partner registration, and trip safety.'}
+            </p>
+          </div>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Questions, answered */}

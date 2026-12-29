@@ -1,8 +1,15 @@
 import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import goodsPhoto from '../assets/GoodsPhoto.png';
 import proPhoto from '../assets/proPhoto.png';
 import ridePhoto from '../assets/ridePhoto.png';
+
+const SERVICE_ROUTES = {
+  goods: '/services/goods-transport',
+  professional: '/services/local-professionals',
+  passenger: '/services/passenger-rides',
+};
 
 // Each entry is [English, Hindi]
 const SLIDES = [
@@ -44,6 +51,7 @@ const SLIDES = [
 const field = 'w-full bg-white border border-[#d7ddd2] rounded-xl px-3.5 py-2.5 text-sm text-[#141c17] focus:outline-none focus:ring-2 focus:ring-amber-500';
 
 const HeroSection = ({ lang = 'en', selectedService = 'goods', setSelectedService }) => {
+  const navigate = useNavigate();
   const l = lang === 'hi' ? 1 : 0;
   const index = Math.max(0, SLIDES.findIndex((s) => s.key === selectedService));
   const slide = SLIDES[index];
@@ -51,26 +59,30 @@ const HeroSection = ({ lang = 'en', selectedService = 'goods', setSelectedServic
   const [typing, setTyping] = useState(false);
   const [pickup, setPickup] = useState('');
   const [destination, setDestination] = useState('');
-  const [result, setResult] = useState(null);
 
-  const goTo = (i) => setSelectedService(SLIDES[(i + SLIDES.length) % SLIDES.length].key);
-
-  // Clear values that belong to the previous service
-  useEffect(() => {
+  const goTo = (i) => {
     setDestination('');
-    setResult(null);
-  }, [selectedService]);
+    setSelectedService(SLIDES[(i + SLIDES.length) % SLIDES.length].key);
+  };
 
-  // Auto-advance, paused while hovering, typing or reading a confirmation
+  // Auto-advance, paused while hovering or typing
   useEffect(() => {
-    if (hovered || typing || result) return;
-    const timer = setTimeout(() => goTo(index + 1), 6000);
+    if (hovered || typing) return;
+    const timer = setTimeout(() => {
+      setDestination('');
+      setSelectedService(SLIDES[(index + 1) % SLIDES.length].key);
+    }, 6000);
     return () => clearTimeout(timer);
-  }, [index, hovered, typing, result]);
+  }, [index, hovered, typing, setSelectedService]);
 
   const submit = (e) => {
     e.preventDefault();
-    setResult({ pickup: pickup.trim(), destination: destination.trim() });
+    const params = new URLSearchParams();
+    if (pickup.trim()) params.set('from', pickup.trim());
+    if (destination.trim()) params.set('to', destination.trim());
+    const targetRoute = SERVICE_ROUTES[slide.key] || '/services/goods-transport';
+    const qs = params.toString();
+    navigate(qs ? `${targetRoute}?${qs}` : targetRoute);
   };
 
   return (
@@ -117,7 +129,14 @@ const HeroSection = ({ lang = 'en', selectedService = 'goods', setSelectedServic
           <form onSubmit={submit} onFocus={() => setTyping(true)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setTyping(false)} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <label className="text-xs font-bold text-[#141c17] space-y-1.5">
               <span>{l ? 'सेवा' : 'Service'}</span>
-              <select value={slide.key} onChange={(e) => setSelectedService(e.target.value)} className={field}>
+              <select
+                value={slide.key}
+                onChange={(e) => {
+                  setDestination('');
+                  setSelectedService(e.target.value);
+                }}
+                className={field}
+              >
                 {SLIDES.map((s) => <option key={s.key} value={s.key}>{s.name[l]}</option>)}
               </select>
             </label>
@@ -133,16 +152,6 @@ const HeroSection = ({ lang = 'en', selectedService = 'goods', setSelectedServic
               {slide.cta[l]}
             </button>
           </form>
-
-          {result && (
-            <p role="status" className="mt-4 pt-4 border-t border-[#e8ece2] flex gap-2 text-sm text-[#175c32]">
-              <CheckCircle2 className="w-5 h-5 shrink-0" />
-              <span>
-                {result.pickup} → {result.destination}. {l ? 'पुष्टि के लिए कॉल करें ' : 'Call to confirm: '}
-                <a href="tel:18002004567" className="font-bold underline">1800-200-4567</a>
-              </span>
-            </p>
-          )}
         </div>
       </div>
     </section>
