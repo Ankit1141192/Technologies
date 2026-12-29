@@ -1,121 +1,44 @@
-import {
-  ShieldCheck,
-  HeartHandshake,
-  IndianRupee,
-  Languages,
-  MapPin,
-  Target,
-  Eye,
-  ArrowRight,
-  Users,
-} from 'lucide-react';
+import { REGIONS } from '../data/Data';
 
-const VALUES = [
-  {
-    title: 'Trust & Verification',
-    desc: 'Every driver, loader, and local technician completes ID and village reference checks.',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'Fair & Upfront Pricing',
-    desc: 'No surge exploitation during harvest season. Farmers and riders see honest rates upfront.',
-    icon: IndianRupee,
-  },
-  {
-    title: 'Rural Empowerment',
-    desc: 'We create steady local income for tractor owners, auto drivers, and skilled village youth.',
-    icon: HeartHandshake,
-  },
-  {
-    title: 'Local Language First',
-    desc: 'Simple Hindi and English experience built for effortless booking by app or phone call.',
-    icon: Languages,
-  },
-];
+const About = ({ lang = 'en' }) => {
+  const isHi = lang === 'hi';
 
-const REGIONS = [
-  { state: 'Punjab', villages: '210+ Villages', mandis: '32 Mandi Hubs' },
-  { state: 'Uttar Pradesh', villages: '260+ Villages', mandis: '45 Mandi Hubs' },
-  { state: 'Madhya Pradesh', villages: '180+ Villages', mandis: '28 Mandi Hubs' },
-  { state: 'Haryana & Rajasthan', villages: '150+ Villages', mandis: '24 Mandi Hubs' },
-];
-
-const About = () => {
   return (
     <section
       id="about"
-      className="bg-[#f8f7f4] border-t border-slate-200/80 py-16 lg:py-20 scroll-mt-20"
+      className="bg-[#f2f5ee] pt-12 pb-16 sm:pt-16 sm:pb-20 scroll-mt-20 border-t border-[#e2e7dc]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Intro */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Two-column Intro + Active Rural Network */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14 sm:mb-16">
           <div className="lg:col-span-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-              About Har Gaon, Har Safar
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Bridging Every Village with Reliable Transport &amp; Local Skills
+            <h2 className="font-display text-3xl sm:text-[40px] lg:text-[44px] font-extrabold text-[#141c17] tracking-tight leading-[1.12]">
+              {isHi
+                ? 'हर गाँव को भरोसेमंद परिवहन और स्थानीय कौशल से जोड़ना'
+                : 'Bridging every village with reliable transport and local skills'}
             </h2>
-            <p className="mt-4 text-slate-600 text-base leading-relaxed">
-              Founded with one simple belief — distance should never hold back a farmer’s harvest, a
-              family’s urgent trip, or a village craftsman’s livelihood. Har Gaon, Har Safar connects
-              rural India’s everyday needs with dependable local vehicles and verified professionals.
+            <p className="mt-5 text-[15px] sm:text-base text-[#4a554f] leading-relaxed max-w-xl">
+              {isHi
+                ? 'दूरी कभी किसी किसान की फसल, किसी परिवार की ज़रूरी यात्रा या किसी कारीगर की आजीविका को न रोके।'
+                : 'Distance should never hold back a farmer’s harvest, a family’s urgent trip or a craftsman’s livelihood.'}
             </p>
-            <p className="mt-3 text-slate-600 text-base leading-relaxed">
-              Whether it is hauling wheat sacks to the mandi at dawn, calling an electrician before
-              evening, or arranging a safe family auto to the railway station, our platform puts the
-              entire village network one call or tap away.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#services"
-                className="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm transition-colors"
-              >
-                Explore Services <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact-form"
-                className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
-              >
-                Partner With Us
-              </a>
-            </div>
           </div>
 
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
-              <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-4">
-                <Target className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900">Our Mission</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Make farm transport, skilled home repairs, and safe passenger travel accessible and
-                affordable across every gram panchayat in India.
-              </p>
-            </div>
+          <div className="lg:col-span-6">
+            <div className="bg-[#0f3321] text-white rounded-tl-md rounded-tr-[40px] rounded-br-md rounded-bl-[40px] p-8 sm:p-10 shadow-[0_18px_40px_-14px_rgba(15,46,31,0.28)]">
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white mb-6">
+                {isHi ? 'सक्रिय ग्रामीण नेटवर्क' : 'Active rural network'}
+              </h3>
 
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
-              <div className="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center mb-4">
-                <Eye className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900">Our Vision</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Build India’s most trusted rural mobility ecosystem — empowering 10,000+ villages and
-                creating dignified local employment.
-              </p>
-            </div>
-
-            <div className="sm:col-span-2 bg-gradient-to-br from-[#0b1726] to-[#123325] text-white rounded-2xl p-6 shadow-lg">
-              <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-3">
-                <MapPin className="w-4 h-4" /> Active Rural Network
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
                 {REGIONS.map((region) => (
-                  <div key={region.state} className="bg-white/10 rounded-xl p-3 border border-white/10">
-                    <div className="font-bold text-sm text-white">{region.state}</div>
-                    <div className="text-xs text-emerald-300 mt-1">{region.villages}</div>
-                    <div className="text-[11px] text-slate-300">{region.mandis}</div>
+                  <div key={region.state}>
+                    <div className="font-display text-base sm:text-lg font-extrabold text-white">
+                      {isHi ? region.stateHi : region.state}
+                    </div>
+                    <div className="mt-0.5 text-sm text-white/80 font-medium">
+                      {isHi ? region.villagesHi : region.villages}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -123,43 +46,26 @@ const About = () => {
           </div>
         </div>
 
-        {/* Core Values */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-          {VALUES.map((val) => {
-            const Icon = val.icon;
-            return (
-              <div
-                key={val.title}
-                className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900">{val.title}</h3>
-                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{val.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Join as Partner Banner */}
-        <div className="bg-gradient-to-r from-amber-500 to-amber-400 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg shadow-amber-500/20">
+        {/* Partner CTA Banner */}
+        <div className="bg-[#f0a500] rounded-tl-[40px] rounded-tr-md rounded-br-[40px] rounded-bl-md px-8 py-9 sm:px-12 sm:py-11 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_16px_38px_-14px_rgba(240,165,0,0.45)]">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-900/80 mb-2">
-              <Users className="w-4 h-4" /> Drive or Work With Us
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-950">
-              Own a Pickup, Tractor, Auto, or Local Trade Skill?
+            <h3 className="font-display text-2xl sm:text-[30px] font-extrabold text-[#141c17] leading-snug">
+              {isHi
+                ? 'क्या आपके पास पिकअप, ट्रैक्टर, ऑटो या कोई कारीगरी है?'
+                : 'Own a pickup, tractor, auto or trade skill?'}
             </h3>
-            <p className="mt-2 text-sm sm:text-base text-slate-900/85">
-              Join 12,000+ verified rural partners earning steady daily bookings directly from nearby villages.
+            <p className="mt-2 text-sm sm:text-base text-[#2b2410] font-medium">
+              {isHi
+                ? 'नज़दीकी बुकिंग से रोज़ाना कमाई करने वाले सत्यापित ग्रामीण साथियों से जुड़ें।'
+                : 'Join verified rural partners earning from nearby bookings.'}
             </p>
           </div>
+
           <a
             href="#contact-form"
-            className="inline-flex items-center gap-2 bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md transition-colors shrink-0"
+            className="bg-[#0f3321] hover:bg-[#174a30] text-white font-bold text-sm sm:text-[15px] px-7 py-3.5 rounded-full shadow-md transition-all hover:-translate-y-0.5 shrink-0"
           >
-            Register as Partner <ArrowRight className="w-4 h-4" />
+            {isHi ? 'साथी बनें' : 'Register as partner'}
           </a>
         </div>
       </div>

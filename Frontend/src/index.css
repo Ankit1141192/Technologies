@@ -1,13 +1,37 @@
 @import "tailwindcss";
 
+@theme {
+  --color-forest-950: #0c2619;
+  --color-forest-900: #0f2e1f;
+  --color-forest-800: #133b27;
+  --color-forest-700: #1d6f3d;
+  --color-forest-600: #238348;
+  --color-sage-50: #f2f5ee;
+  --color-sage-100: #e7ece1;
+  --color-marigold-500: #f0a500;
+  --color-marigold-600: #d99400;
+  --color-marigold-100: #fdebc1;
+  --color-mint-100: #d3ecdc;
+  --color-skywash-100: #dbe5f7;
+  --color-navy-900: #132a46;
+  --color-navy-800: #1c3a5f;
+  --font-display: "Baloo 2", "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background-color: #f8f7f4;
-  color: #0f172a;
+  font-family: var(--font-sans);
+  background-color: #f2f5ee;
+  color: #141c17;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
 }
 
 @keyframes fadeIn {
@@ -22,5 +46,5 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.25s ease-out;
+  animation: fadeIn 0.28s ease-out;
 }
